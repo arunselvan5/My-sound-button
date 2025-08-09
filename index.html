@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Play Sound Button</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background: #f2f2f2;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Play My Sound</h1>
+  <button id="playBtn">Click Me</button>
+
+  <script>
+    // Load the sound file
+    const audio = new Audio("./click.mp3");
+    audio.preload = "auto";
+
+    // Play on button click
+    document.getElementById("playBtn").addEventListener("click", () => {
+      audio.currentTime = 0; // Restart if already playing
+      audio.play().catch(err => console.error("Error playing sound:", err));
+    });
+  </script>
+
+</body>
+</html>

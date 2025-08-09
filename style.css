@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Play My Click Sound</title>
+</head>
+<body>
+  <h1>Click the Button to Play Sound</h1>
+  <button id="soundBtn">🔊 Play Sound</button>
+
+  <script>
+    const btn = document.getElementById("soundBtn");
+    const audio = new Audio("click.mp3"); // your file name
+
+    btn.addEventListener("click", () => {
+      audio.currentTime = 0; // restart from beginning
+      audio.play().catch(err => {
+        alert("❌ Could not play sound: " + err);
+        console.error("Playback error:", err);
+      });
+    });
+  </script>
+</body>
+</html>
